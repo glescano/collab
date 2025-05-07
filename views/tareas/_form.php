@@ -18,15 +18,16 @@ use yii\widgets\ActiveForm;
 
     <?= $form->field($model, 'descripcion')->textarea() ?>
 
-    <?= $form->field($model, 'year')->textInput() ?>
+    <?= $form->field($model, 'year')->textInput(['value' => $asignaturaYear, 'readonly' => true]) ?>
     
-    <?= $form->field($model, 'usar_sentencias_apertura')->radioList(['1' => 'Sí', '0' => 'No']) ?>
+    <?= $form->field($model, 'usar_sentencias_apertura')->radioList(['1' => 'Sí', '0' => 'No'], ['value' => '0']) ?>
     
-    <?= $form->field($model, 'reportar_estado_animo')->radioList(['1' => 'Sí', '0' => 'No']) ?>
     
-    <?= $form->field($model, 'reportar_conflicto')->radioList(['1' => 'Sí', '0' => 'No']) ?>
+    <?= $form->field($model, 'reportar_estado_animo')->radioList(['1' => 'Sí', '0' => 'No'], ['value' => '0']) ?>
     
-    <?= $form->field($model, 'actividad_gamificada')->radioList(['1' => 'Sí', '0' => 'No']) ?>
+    <?= $form->field($model, 'reportar_conflicto')->radioList(['1' => 'Sí', '0' => 'No'], ['value' => '0']) ?>
+    
+    <?= $form->field($model, 'actividad_gamificada')->radioList(['1' => 'Sí', '0' => 'No'], ['value' => '0']) ?>
 
     <div id="puntaje-tarea-container" style="display: none;">
         <?= $form->field($model, 'puntaje_tarea')->textInput(['type' => 'number']) ?>
@@ -34,8 +35,7 @@ use yii\widgets\ActiveForm;
         <span style="font-weight:600; color:#FD8916;">un valor entre 100 y 1000.</span></p>
     </div>
 
-    <?= $form->field($model, 'grupos_id')->dropDownList(app\models\Grupos::getListaGrupos()) ?>
-    <p>Nota: Recuerda el código de grupo que creaste en la <span style="font-weight:600; color:#FD8916;">sección "grupos".</span> Tiene que coincidir con el año.</p>
+    <?= $form->field($model, 'grupos_id')->dropDownList(app\models\Grupos::getListaGrupos($asigid)) ?>
 
     <div class="form-group">
         <?= Html::submitButton('Guardar', ['class' => 'button-g2']) ?>
